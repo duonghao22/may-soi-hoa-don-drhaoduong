@@ -747,6 +747,187 @@
       transform: translateY(0);
     }
 
+    /* HỘP THOẠI THU THẬP THÔNG TIN (LEAD CAPTURE MODAL - QUIET LUXURY) */
+    .lead-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(9, 30, 54, 0.62);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .lead-modal-overlay.open {
+      display: flex;
+    }
+
+    .lead-modal-card {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: var(--radius-lg);
+      border: 2px solid var(--gold);
+      box-shadow: 0 24px 60px rgba(9, 30, 54, 0.28);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .lead-modal-top-bar {
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 50%, var(--navy) 100%);
+    }
+
+    .lead-modal-body {
+      padding: 28px 30px 30px;
+    }
+
+    .lead-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-solid);
+      background-color: var(--bg-ivory);
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .lead-modal-close:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .lead-modal-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .lead-modal-title {
+      color: var(--navy);
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      padding-right: 32px;
+    }
+
+    .lead-modal-subtitle {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      margin-bottom: 20px;
+    }
+
+    .lead-form-group {
+      margin-bottom: 15px;
+    }
+
+    .lead-form-label {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .lead-form-label .req {
+      color: #DC2626;
+    }
+
+    .lead-form-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--text-main);
+      background-color: #FCFBF8;
+      border: 1.5px solid var(--border-solid);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .lead-form-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(197, 155, 39, 0.22);
+    }
+
+    .lead-form-error {
+      display: none;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+
+    .lead-form-error.visible {
+      display: block;
+    }
+
+    .lead-privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background-color: var(--safe-bg);
+      border: 1px solid var(--safe-border);
+      color: var(--safe-text);
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.5;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      margin: 16px 0 20px;
+    }
+
+    .lead-privacy-note svg {
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-submit-lead {
+      width: 100%;
+      background-color: var(--green-cta);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 16px 22px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+      letter-spacing: 0.3px;
+    }
+
+    .btn-submit-lead:hover {
+      background-color: var(--green-cta-hover);
+      transform: translateY(-1px);
+    }
+
     @media (max-width: 900px) {
       .stats-grid {
         grid-template-columns: 1fr;
@@ -962,9 +1143,87 @@
 
   <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
 
+  <!-- HỘP THOẠI THU THẬP DATA KHÁCH HÀNG TRƯỚC KHI TẢI EXCEL LẦN ĐẦU -->
+  <div id="leadModalOverlay" class="lead-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="leadModalTitle">
+    <div class="lead-modal-card">
+      <div class="lead-modal-top-bar"></div>
+      <button id="btnCloseLeadModal" type="button" class="lead-modal-close" aria-label="Đóng hộp thoại">&times;</button>
+      <div class="lead-modal-body">
+        <span class="lead-modal-badge">MỞ KHÓA TẢI BẢNG TÍNH • 1 LẦN DUY NHẤT</span>
+        <h2 id="leadModalTitle" class="lead-modal-title">Xác nhận thông tin nhận bảng Excel</h2>
+        <p class="lead-modal-subtitle">
+          Vui lòng điền thông tin một lần duy nhất. Từ các lần sau, hệ thống tự động tải ngay không hỏi lại.
+        </p>
+
+        <form id="leadCaptureForm" novalidate>
+          <div id="leadFormError" class="lead-form-error" role="alert"></div>
+
+          <div class="lead-form-group">
+            <label for="leadFullName" class="lead-form-label">Họ và tên <span class="req">*</span></label>
+            <input
+              id="leadFullName"
+              name="hoTen"
+              type="text"
+              class="lead-form-input"
+              placeholder="Ví dụ: Nguyễn Minh Anh"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="lead-form-group">
+            <label for="leadPhone" class="lead-form-label">Số điện thoại (Zalo) <span class="req">*</span></label>
+            <input
+              id="leadPhone"
+              name="sdtZalo"
+              type="tel"
+              class="lead-form-input"
+              placeholder="Ví dụ: 0912345678"
+              autocomplete="tel"
+              required
+            />
+          </div>
+
+          <div class="lead-form-group">
+            <label for="leadEmail" class="lead-form-label">Email <span class="req">*</span></label>
+            <input
+              id="leadEmail"
+              name="email"
+              type="email"
+              class="lead-form-input"
+              placeholder="Ví dụ: ketoan@doanhnghiep.vn"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="lead-privacy-note">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <span>Thông tin chỉ dùng để gửi bản cập nhật công cụ miễn phí từ DRHAODUONG. Dữ liệu hóa đơn của bạn hoàn toàn không bị gửi đi.</span>
+          </div>
+
+          <button id="btnSubmitLead" type="submit" class="btn btn-submit-lead">
+            XÁC NHẬN &amp; TẢI EXCEL NGAY
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // =========================================================================
+    // CẤU HÌNH GOOGLE SHEETS WEBHOOK (Dán link Web App Google Apps Script vào đây)
+    // Xem chi tiết cách lấy link trong tệp: HUONG_DAN_NOI_GOOGLE_SHEETS.txt
+    // =========================================================================
+    const GOOGLE_SHEET_WEBHOOK_URL = "DAN_LINK_GOOGLE_APPS_SCRIPT_VAO_DAY";
+
     (function () {
       "use strict";
+
+      const LEAD_STORAGE_KEY = "drhaoduong_lead_registered_v1";
 
       // 2 HÓA ĐƠN XML MẪU CHUẨN CẤU TRÚC TỔNG CỤC THUẾ VIỆT NAM
       const SAMPLE_INVOICES = [
@@ -1060,6 +1319,13 @@
       const invoiceTableBody = document.getElementById("invoiceTableBody");
       const emptyFilterNotice = document.getElementById("emptyFilterNotice");
       const toastMsg = document.getElementById("toastMsg");
+      const leadModalOverlay = document.getElementById("leadModalOverlay");
+      const btnCloseLeadModal = document.getElementById("btnCloseLeadModal");
+      const leadCaptureForm = document.getElementById("leadCaptureForm");
+      const leadFullName = document.getElementById("leadFullName");
+      const leadPhone = document.getElementById("leadPhone");
+      const leadEmail = document.getElementById("leadEmail");
+      const leadFormError = document.getElementById("leadFormError");
 
       function showToast(message) {
         toastMsg.textContent = message;
@@ -1423,8 +1689,75 @@
         showToast("Đã nạp 2 hóa đơn mẫu (1 tờ an toàn, 1 tờ có cảnh báo thuế)!");
       }
 
-      // Xuất bảng Excel (.CSV) chuẩn UTF-8-BOM không lỗi font tiếng Việt
-      function exportToExcelCsv() {
+      // Kiểm tra trạng thái đã đăng ký thông tin trong localStorage
+      function hasRegisteredLead() {
+        try {
+          return localStorage.getItem(LEAD_STORAGE_KEY) === "true";
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function saveRegisteredLeadState() {
+        try {
+          localStorage.setItem(LEAD_STORAGE_KEY, "true");
+        } catch (err) {
+          // Bỏ qua nếu trình duyệt khóa localStorage
+        }
+      }
+
+      function openLeadModal() {
+        leadFormError.textContent = "";
+        leadFormError.classList.remove("visible");
+        leadModalOverlay.classList.add("open");
+        setTimeout(function () {
+          leadFullName.focus();
+        }, 60);
+      }
+
+      function closeLeadModal() {
+        leadModalOverlay.classList.remove("open");
+      }
+
+      function showLeadFormError(msg) {
+        leadFormError.textContent = msg;
+        leadFormError.classList.add("visible");
+      }
+
+      // Gửi duy nhất 3 thông tin liên hệ + thời gian tới Google Sheets (chế độ no-cors)
+      // Tuyệt đối không đính kèm bất kỳ dữ liệu hóa đơn nào
+      function sendLeadToGoogleSheet(hoTen, sdtZalo, email) {
+        const url = (GOOGLE_SHEET_WEBHOOK_URL || "").trim();
+        if (!url || url === "DAN_LINK_GOOGLE_APPS_SCRIPT_VAO_DAY" || !/^https?:\/\//i.test(url)) {
+          return;
+        }
+
+        const payload = {
+          hoTen: hoTen,
+          sdtZalo: sdtZalo,
+          email: email,
+          thoiGian: new Date().toLocaleString("vi-VN", { hour12: false })
+        };
+
+        try {
+          fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+              "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload),
+            keepalive: true
+          }).catch(function () {
+            // Chạy an toàn cả khi người dùng đang ngắt mạng offline
+          });
+        } catch (err) {
+          // Bỏ qua lỗi mạng để không bao giờ cản trở việc xuất Excel
+        }
+      }
+
+      // Tải trực tiếp bảng Excel (.CSV) chuẩn UTF-8-BOM không lỗi font tiếng Việt
+      function downloadExcelCsvNow() {
         if (!evaluatedInvoices || evaluatedInvoices.length === 0) {
           showToast("Chưa có dữ liệu hóa đơn để xuất Excel!");
           return;
@@ -1517,6 +1850,20 @@
         showToast("Đã tải xuống bảng Excel (.CSV) chuẩn tiếng Việt!");
       }
 
+      // Xử lý bấm nút "TẢI BẢNG EXCEL (.CSV)": hỏi thông tin lần đầu, các lần sau tải thẳng
+      function handleExportExcelClick() {
+        if (!evaluatedInvoices || evaluatedInvoices.length === 0) {
+          showToast("Chưa có dữ liệu hóa đơn để xuất Excel!");
+          return;
+        }
+
+        if (hasRegisteredLead()) {
+          downloadExcelCsvNow();
+        } else {
+          openLeadModal();
+        }
+      }
+
       function updateFilterButtons() {
         [filterAll, filterWarn, filterSafe].forEach(function (btn) {
           if (btn.getAttribute("data-filter") === activeFilter) {
@@ -1588,8 +1935,60 @@
         });
       });
 
-      // Xuất CSV
-      btnExportCsv.addEventListener("click", exportToExcelCsv);
+      // Xuất CSV (kiểm tra Lead Capture lần đầu)
+      btnExportCsv.addEventListener("click", handleExportExcelClick);
+
+      // Sự kiện đóng / xác nhận Popup thu thập thông tin
+      btnCloseLeadModal.addEventListener("click", closeLeadModal);
+
+      leadModalOverlay.addEventListener("click", function (e) {
+        if (e.target === leadModalOverlay) {
+          closeLeadModal();
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && leadModalOverlay.classList.contains("open")) {
+          closeLeadModal();
+        }
+      });
+
+      leadCaptureForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const hoTen = (leadFullName.value || "").trim();
+        const sdtZalo = (leadPhone.value || "").trim();
+        const email = (leadEmail.value || "").trim();
+
+        if (!hoTen || hoTen.length < 2) {
+          showLeadFormError("Vui lòng nhập đầy đủ Họ và tên của bạn.");
+          leadFullName.focus();
+          return;
+        }
+
+        const phoneDigits = sdtZalo.replace(/[\s.\-+()]/g, "");
+        if (!/^\d{8,15}$/.test(phoneDigits)) {
+          showLeadFormError("Vui lòng nhập Số điện thoại (Zalo) hợp lệ (từ 8 đến 15 chữ số).");
+          leadPhone.focus();
+          return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showLeadFormError("Vui lòng nhập địa chỉ Email hợp lệ.");
+          leadEmail.focus();
+          return;
+        }
+
+        // 1. Gửi thông tin liên hệ lên Google Sheets (chế độ no-cors)
+        sendLeadToGoogleSheet(hoTen, sdtZalo, email);
+
+        // 2. Lưu trạng thái vào localStorage để các lần sau không hỏi lại
+        saveRegisteredLeadState();
+
+        // 3. Đóng Popup và tải ngay tệp bảng tính Excel (.CSV)
+        closeLeadModal();
+        downloadExcelCsvNow();
+      });
     })();
   </script>
 </body>

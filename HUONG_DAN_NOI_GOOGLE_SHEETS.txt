@@ -1,0 +1,83 @@
+================================================================================
+HƯỚNG DẪN KẾT NỐI PHỄU THU THẬP DATA KHÁCH HÀNG VÀO GOOGLE SHEETS (MIỄN PHÍ)
+Ứng dụng: MÁY SOI LỖI HÓA ĐƠN ĐIỆN TỬ TỰ ĐỘNG (0 ĐỒNG) — DRHAODUONG
+================================================================================
+
+BƯỚC 1: TẠO BẢNG TÍNH GOOGLE SHEETS MỚI
+--------------------------------------------------------------------------------
+1. Truy cập https://sheets.google.com và bấm tạo một bảng tính Trống (Blank).
+2. Đặt tên bảng tính (ví dụ: "DATA KHÁCH HÀNG - MÁY SOI HÓA ĐƠN DRHAODUONG").
+
+BƯỚC 2: DÁN MÃ GOOGLE APPS SCRIPT
+--------------------------------------------------------------------------------
+1. Trên thanh menu của Google Sheets, bấm vào:
+   Tiện ích mở rộng (Extensions) -> Apps Script
+2. Xóa toàn bộ đoạn mã mặc định `function myFunction() {}` trong trình soạn thảo.
+3. Copy toàn bộ đoạn mã dưới đây và dán vào:
+
+// ==================== BẮT ĐẦU COPY TỪ DÒNG NÀY ====================
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.tryLock(10000);
+
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    // Tự động tạo dòng tiêu đề ở hàng 1 nếu trang tính đang trống
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(["Thời gian đăng ký", "Họ và tên", "Số điện thoại (Zalo)", "Email"]);
+      sheet.getRange(1, 1, 1, 4).setFontWeight("bold");
+    }
+
+    var data = {};
+    if (e && e.postData && e.postData.contents) {
+      data = JSON.parse(e.postData.contents);
+    } else if (e && e.parameter) {
+      data = e.parameter;
+    }
+
+    var thoiGian = data.thoiGian || Utilities.formatDate(new Date(), "Asia/Ho_Chi_Minh", "dd/MM/yyyy HH:mm:ss");
+    var hoTen = data.hoTen || "";
+    // Thêm dấu nháy đơn (') phía trước để Google Sheets giữ nguyên số 0 đầu của SĐT
+    var sdtZalo = data.sdtZalo ? "'" + String(data.sdtZalo).trim() : "";
+    var email = data.email || "";
+
+    sheet.appendRow([thoiGian, hoTen, sdtZalo, email]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "success" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "error", message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
+  }
+}
+// ==================== KẾT THÚC ĐOẠN COPY ====================
+
+4. Bấm biểu tượng Đĩa mềm (Lưu dự án / Ctrl + S).
+
+BƯỚC 3: XUẤT BẢN LẤY ĐƯỜNG LINK WEBHOOK
+--------------------------------------------------------------------------------
+1. Ở góc trên bên phải màn hình Apps Script, bấm nút màu xanh "Triển khai" (Deploy) -> chọn "Tùy chọn triển khai mới" (New deployment).
+2. Bấm vào biểu tượng Bánh răng cạnh mục "Chọn loại" (Select type) -> chọn "Ứng dụng web" (Web app).
+3. Thiết lập chính xác 2 mục sau:
+   - Thực thi dưới dạng (Execute as): Tôi / Chính bạn (Me)
+   - Ai có quyền truy cập (Who has access): Bất kỳ ai (Anyone)  <-- RẤT QUAN TRỌNG!
+4. Bấm "Triển khai" (Deploy).
+   - Nếu Google hỏi cấp quyền lần đầu: Bấm "Ủy quyền truy cập" (Authorize access) -> chọn tài khoản Gmail của bạn -> bấm "Nâng cao" (Advanced) -> chọn "Đi tới ... (không an toàn)" -> bấm "Cho phép" (Allow).
+5. Copy đường dẫn mục "URL ứng dụng web" (Web app URL), có dạng:
+   https://script.google.com/macros/s/AKfycbx.../exec
+
+BƯỚC 4: DÁN LINK VÀO TỆP index.html
+--------------------------------------------------------------------------------
+1. Mở tệp `index.html` bằng bất kỳ trình soạn thảo văn bản nào (Notepad, VS Code...).
+2. Tìm dòng cấu hình (nằm ngay đầu thẻ `<script>`):
+   const GOOGLE_SHEET_WEBHOOK_URL = "DAN_LINK_GOOGLE_APPS_SCRIPT_VAO_DAY";
+3. Thay thế chuỗi `DAN_LINK_GOOGLE_APPS_SCRIPT_VAO_DAY` bằng đường link bạn vừa copy:
+   const GOOGLE_SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbx.../exec";
+4. Lưu tệp `index.html` lại (và đẩy lên GitHub nếu đang chạy bản online).
+
+Từ lúc này, mỗi khi khách hàng mới bấm "TẢI BẢNG EXCEL (.CSV)" lần đầu tiên, Họ tên, SĐT/Zalo, Email và Thời gian sẽ tự động nhảy vào dòng mới trong Google Sheets của bạn!
