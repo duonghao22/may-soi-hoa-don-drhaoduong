@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÁY SOI LỖI HÓA ĐƠN ĐIỆN TỬ TỰ ĐỘNG (0 ĐỒNG) — DRHAODUONG</title>
+  <style>
+    :root {
+      --bg-ivory: #FAF8F3;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --navy: #091E36;
+      --navy-light: #133153;
+      --gold: #C59B27;
+      --gold-hover: #AE871D;
+      --gold-soft: #FBF6E8;
+      --gold-border: #E5D196;
+      --text-main: #1A2430;
+      --text-muted: #566373;
+      --border-warm: #E4DECFE6;
+      --border-solid: #E2DDD2;
+
+      /* Trạng thái An toàn (Xanh lá nhạt) */
+      --safe-bg: #ECFDF3;
+      --safe-bg-hover: #DFF9EA;
+      --safe-border: #ABEFC6;
+      --safe-text: #065F46;
+      --green-cta: #15803D;
+      --green-cta-hover: #166534;
+
+      /* Trạng thái Cảnh báo lỗi (Đỏ nhạt) */
+      --warn-bg: #FEF2F2;
+      --warn-bg-hover: #FDE6E6;
+      --warn-border: #FECACA;
+      --warn-text: #991B1B;
+      --warn-badge-bg: #FEE2E2;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-luxury: 0 10px 30px rgba(9, 30, 54, 0.06);
+      --shadow-card: 0 4px 16px rgba(9, 30, 54, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--text-main);
+      line-height: 1.6;
+      font-size: 17px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Thanh trang trí vàng đồng tinh tế trên cùng */
+    .top-accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--gold) 50%, var(--navy) 100%);
+      width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 36px 24px 48px;
+      flex: 1;
+    }
+
+    /* HEADER */
+    .app-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--navy);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .brand-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .app-title {
+      color: var(--navy);
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      max-width: 980px;
+      margin: 0 auto 12px;
+    }
+
+    .app-title .highlight-gold {
+      color: var(--gold);
+    }
+
+    .app-subtitle {
+      color: var(--text-muted);
+      font-size: 18px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* KHU VỰC KÉO THẢ & NÚT CHẠY THỬ */
+    .upload-panel {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-luxury);
+      border: 1px solid var(--border-solid);
+      margin-bottom: 32px;
+    }
+
+    .drop-zone {
+      border: 2.5px dashed var(--gold);
+      background-color: #FCFBF7;
+      border-radius: var(--radius-md);
+      padding: 46px 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      position: relative;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.drag-over {
+      background-color: var(--gold-soft);
+      border-color: var(--navy);
+      transform: translateY(-2px);
+    }
+
+    .drop-icon-wrap {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 16px rgba(9, 30, 54, 0.16);
+    }
+
+    .drop-zone-title {
+      color: var(--navy);
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .drop-zone-hint {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .action-bar-center {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 16px 28px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+      border: none;
+      line-height: 1.3;
+    }
+
+    .btn-demo {
+      background: linear-gradient(135deg, var(--gold) 0%, #B38919 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(197, 155, 39, 0.32);
+      font-size: 18px;
+      padding: 17px 32px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-demo:hover {
+      background: linear-gradient(135deg, var(--gold-hover) 0%, #987312 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(197, 155, 39, 0.42);
+    }
+
+    .btn-reset {
+      background-color: var(--bg-subtle);
+      color: var(--navy);
+      border: 1px solid var(--border-solid);
+      padding: 16px 22px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .btn-reset:hover {
+      background-color: #E7E1D3;
+    }
+
+    /* DANH MỤC 4 LỖI ĐƯỢC RÀ SOÁT */
+    .check-pills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-solid);
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--navy);
+      background: var(--bg-ivory);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-solid);
+      font-weight: 600;
+    }
+
+    .check-pill .num-tag {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: var(--navy);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* KHỐI KẾT QUẢ */
+    .results-section {
+      display: none;
+      margin-bottom: 36px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .results-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 3 THẺ THỐNG KÊ LỚN */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      border: 1px solid var(--border-solid);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+      background-color: var(--navy);
+    }
+
+    .stat-card.gold-accent::before {
+      background-color: var(--gold);
+    }
+
+    .stat-card.warn-accent {
+      background-color: #FFFDFD;
+      border-color: var(--warn-border);
+    }
+
+    .stat-card.warn-accent::before {
+      background-color: #DC2626;
+    }
+
+    .stat-card.safe-accent {
+      background-color: #FAFFFC;
+      border-color: var(--safe-border);
+    }
+
+    .stat-card.safe-accent::before {
+      background-color: var(--green-cta);
+    }
+
+    .stat-label {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .stat-card.warn-accent .stat-value {
+      color: var(--warn-text);
+    }
+
+    .stat-card.safe-accent .stat-value {
+      color: var(--safe-text);
+    }
+
+    .stat-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* THANH CÔNG CỤ BẢNG & NÚT TẢI EXCEL */
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      background: var(--bg-surface);
+      padding: 18px 24px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-solid);
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-solid);
+      background-color: var(--bg-ivory);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--navy);
+    }
+
+    .filter-btn.active {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-excel {
+      background-color: var(--green-cta);
+      color: #FFFFFF;
+      font-size: 18px;
+      padding: 15px 28px;
+      box-shadow: 0 6px 16px rgba(21, 128, 61, 0.28);
+    }
+
+    .btn-excel:hover {
+      background-color: var(--green-cta-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.36);
+    }
+
+    /* BẢNG CHI TIẾT HÓA ĐƠN */
+    .table-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-solid);
+      box-shadow: var(--shadow-luxury);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    thead th {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: left;
+      padding: 16px 16px;
+      letter-spacing: 0.3px;
+      border-bottom: 3px solid var(--gold);
+      white-space: nowrap;
+    }
+
+    thead th.text-right,
+    tbody td.text-right {
+      text-align: right;
+    }
+
+    thead th.text-center,
+    tbody td.text-center {
+      text-align: center;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-solid);
+      transition: background-color 0.15s ease;
+    }
+
+    /* Tô nền xanh lá nhạt cho hóa đơn an toàn */
+    tbody tr.row-safe {
+      background-color: var(--safe-bg);
+    }
+
+    tbody tr.row-safe:hover {
+      background-color: var(--safe-bg-hover);
+    }
+
+    /* Tô nền đỏ nhạt cho hóa đơn cảnh báo lỗi */
+    tbody tr.row-warn {
+      background-color: var(--warn-bg);
+    }
+
+    tbody tr.row-warn:hover {
+      background-color: var(--warn-bg-hover);
+    }
+
+    tbody td {
+      padding: 16px;
+      vertical-align: top;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .inv-code {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 17px;
+    }
+
+    .inv-symbol {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .seller-name {
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .seller-mst {
+      font-size: 15px;
+      color: var(--text-muted);
+      font-family: Consolas, Monaco, monospace;
+      font-weight: 600;
+    }
+
+    .seller-mst.missing {
+      color: var(--warn-text);
+      font-family: inherit;
+      font-weight: 800;
+    }
+
+    .money-val {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .money-total {
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .file-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(9, 30, 54, 0.12);
+      word-break: break-all;
+    }
+
+    /* Huy hiệu kết quả soi lỗi */
+    .badge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    .badge-safe {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #D1FAE5;
+      color: var(--safe-text);
+      border: 1px solid #6EE7B7;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .badge-warn {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 7px;
+      background-color: var(--warn-badge-bg);
+      color: var(--warn-text);
+      border: 1px solid #FCA5A5;
+      font-weight: 800;
+      font-size: 14.5px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      line-height: 1.4;
+    }
+
+    .empty-filter-msg {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    /* KHỐI PHỄU KẾT NỐI THƯƠNG HIỆU */
+    .brand-funnel-box {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF6EC 100%);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 32px 30px;
+      text-align: center;
+      box-shadow: var(--shadow-luxury);
+      margin-bottom: 36px;
+    }
+
+    .funnel-eyebrow {
+      color: var(--gold-hover);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .funnel-title {
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .funnel-desc {
+      color: var(--text-muted);
+      font-size: 16.5px;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+
+    .funnel-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .btn-telegram {
+      background-color: var(--navy);
+      color: var(--gold);
+      border: 2px solid var(--navy);
+      padding: 16px 26px;
+      font-size: 16.5px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(9, 30, 54, 0.2);
+    }
+
+    .btn-telegram:hover {
+      background-color: var(--navy-light);
+      border-color: var(--navy-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-portal {
+      background-color: transparent;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 16px 26px;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .btn-portal:hover {
+      background-color: var(--navy);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* CHÂN TRANG BẢO MẬT & MIỄN TRỪ TRÁCH NHIỆM PHÁP LÝ */
+    .legal-footer {
+      background-color: var(--bg-surface);
+      border-top: 2px solid var(--border-solid);
+      padding: 32px 24px 38px;
+      margin-top: auto;
+    }
+
+    .legal-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .security-statement {
+      color: var(--navy);
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .disclaimer-box {
+      background-color: #F1F3F5;
+      border: 1px solid #DDE2E7;
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      color: #495057;
+      font-size: 15.5px;
+      font-style: italic;
+      line-height: 1.65;
+      margin-bottom: 18px;
+    }
+
+    .author-signature {
+      color: var(--navy);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    /* Thông báo nhanh (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--navy);
+      color: #FFFFFF;
+      border-left: 5px solid var(--gold);
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 10px 26px rgba(9, 30, 54, 0.25);
+      font-size: 16px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .upload-panel {
+        padding: 22px 18px;
+      }
+      .drop-zone {
+        padding: 32px 16px;
+      }
+      .table-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-excel {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-accent-bar"></div>
+
+  <main class="container">
+    <!-- TIÊU ĐỀ ỨNG DỤNG -->
+    <header class="app-header">
+      <div class="brand-pill">
+        <span class="dot"></span>
+        <span>CÔNG CỤ KẾ TOÁN &amp; QUẢN TRỊ RỦI RO THUẾ • 100% OFFLINE</span>
+      </div>
+      <h1 class="app-title">
+        MÁY SOI LỖI HÓA ĐƠN ĐIỆN TỬ TỰ ĐỘNG <span class="highlight-gold">(0 ĐỒNG)</span> — DRHAODUONG
+      </h1>
+      <p class="app-subtitle">
+        Tự động đọc tệp XML chuẩn Tổng cục Thuế, phát hiện tức thì 4 rủi ro sai sót phổ biến chỉ trong 1 giây.
+      </p>
+    </header>
+
+    <!-- KHU VỰC KÉO THẢ & NÚT CHẠY THỬ -->
+    <section class="upload-panel" aria-label="Khu vực tải lên hóa đơn XML">
+      <div id="dropZone" class="drop-zone" role="button" tabindex="0" aria-label="Kéo thả toàn bộ file hóa đơn điện tử (.xml) vào đây hoặc bấm để chọn file">
+        <div class="drop-icon-wrap" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <polyline points="9 15 12 12 15 15"></polyline>
+          </svg>
+        </div>
+        <div class="drop-zone-title">
+          Kéo thả toàn bộ file hóa đơn điện tử (.xml) vào đây hoặc bấm để chọn file
+        </div>
+        <p class="drop-zone-hint">
+          Hỗ trợ chọn cùng lúc hàng chục hoặc hàng trăm tệp <strong>.xml</strong> từ máy tính của bạn
+        </p>
+        <input id="xmlFileInput" class="file-input-hidden" type="file" accept=".xml,text/xml,application/xml" multiple />
+      </div>
+
+      <div class="action-bar-center">
+        <button id="btnRunDemo" type="button" class="btn btn-demo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          CHẠY THỬ VỚI 2 HÓA ĐƠN MẪU
+        </button>
+
+        <button id="btnClearAll" type="button" class="btn btn-reset" style="display: none;">
+          Xóa danh sách &amp; Soi đợt mới
+        </button>
+      </div>
+
+      <!-- 4 TIÊU CHÍ KIỂM TRA TỰ ĐỘNG -->
+      <div class="check-pills">
+        <div class="check-pill">
+          <span class="num-tag">1</span>
+          <span>Thiếu mã số thuế người bán</span>
+        </div>
+        <div class="check-pill">
+          <span class="num-tag">2</span>
+          <span>Bị trùng hóa đơn (MST + Ký hiệu + Số HĐ)</span>
+        </div>
+        <div class="check-pill">
+          <span class="num-tag">3</span>
+          <span>Cộng tiền hàng + Thuế VAT bị lệch (&gt; 1.000đ)</span>
+        </div>
+        <div class="check-pill">
+          <span class="num-tag">4</span>
+          <span>Từ 20 triệu trở lên (Nhớ chuyển khoản NH)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC HIỂN THỊ BẢNG KẾT QUẢ -->
+    <section id="resultsSection" class="results-section" aria-live="polite">
+      <!-- 3 THẺ THỐNG KÊ LỚN -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tổng số hóa đơn</div>
+          <div id="statTotalCount" class="stat-value">0</div>
+          <div class="stat-sub">Tệp hóa đơn XML đã nạp</div>
+        </div>
+
+        <div class="stat-card gold-accent">
+          <div class="stat-label">Tổng số tiền</div>
+          <div id="statTotalAmount" class="stat-value">0 đ</div>
+          <div class="stat-sub">Tổng cộng tiền thanh toán (TgTTTBSo)</div>
+        </div>
+
+        <div id="statWarnCard" class="stat-card warn-accent">
+          <div class="stat-label">Số hóa đơn có cảnh báo</div>
+          <div id="statWarnCount" class="stat-value">0</div>
+          <div id="statWarnSub" class="stat-sub">Cần kế toán kiểm tra kỹ trước khi kê khai</div>
+        </div>
+      </div>
+
+      <!-- THANH LỌC & NÚT TẢI EXCEL (.CSV) -->
+      <div class="table-toolbar">
+        <div class="filter-group" role="group" aria-label="Bộ lọc danh sách hóa đơn">
+          <button type="button" class="filter-btn active" data-filter="all" id="filterAll">
+            Tất cả (0)
+          </button>
+          <button type="button" class="filter-btn" data-filter="warn" id="filterWarn">
+            Có cảnh báo (0)
+          </button>
+          <button type="button" class="filter-btn" data-filter="safe" id="filterSafe">
+            An toàn (0)
+          </button>
+        </div>
+
+        <button id="btnExportCsv" type="button" class="btn btn-excel">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          TẢI BẢNG EXCEL (.CSV)
+        </button>
+      </div>
+
+      <!-- BẢNG CHI TIẾT TỪNG TỜ HÓA ĐƠN -->
+      <div class="table-card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th class="text-center" style="width: 56px;">STT</th>
+                <th style="width: 150px;">Ký hiệu &amp; Số HĐ</th>
+                <th style="width: 118px;">Ngày lập</th>
+                <th>Người bán &amp; Mã số thuế</th>
+                <th class="text-right" style="width: 145px;">Tiền trước thuế</th>
+                <th class="text-right" style="width: 130px;">Thuế VAT</th>
+                <th class="text-right" style="width: 155px;">Tổng thanh toán</th>
+                <th style="width: 310px;">Kết quả soi lỗi / Cảnh báo thuế</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceTableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyFilterNotice" class="empty-filter-msg" style="display: none;">
+          Không có hóa đơn nào trong nhóm bộ lọc này.
+        </div>
+      </div>
+    </section>
+
+    <!-- KHỐI PHỄU KẾT NỐI THƯƠNG HIỆU -->
+    <section class="brand-funnel-box" aria-label="Kết nối thương hiệu DRHAODUONG">
+      <div class="funnel-eyebrow">HỆ SINH THÁI CÔNG CỤ &amp; TÀI NGUYÊN SỐ</div>
+      <h2 class="funnel-title">Đồng hành Quản trị Tinh gọn cùng DRHAODUONG</h2>
+      <p class="funnel-desc">
+        Nhận thêm các bộ công cụ tự động hóa miễn phí, biểu mẫu chuẩn và cẩm nang thực chiến dành cho chủ doanh nghiệp &amp; gia đình hiện đại.
+      </p>
+      <div class="funnel-buttons">
+        <a
+          href="https://t.me/drhaoduong_suckhoe40"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-telegram"
+        >
+          NHẬN THÊM CÔNG CỤ MIỄN PHÍ TỪ DRHAODUONG (TELEGRAM)
+        </a>
+        <a
+          href="https://drhaoduong.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-portal"
+        >
+          GHÉ CỔNG TÀI NGUYÊN DRHAODUONG.COM
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- CHÂN TRANG BẢO MẬT & MIỄN TRỪ TRÁCH NHIỆM PHÁP LÝ -->
+  <footer class="legal-footer">
+    <div class="legal-inner">
+      <p class="security-statement">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#15803D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <polyline points="9 12 11 14 15 10"></polyline>
+        </svg>
+        <strong>Bảo mật 100% — Mọi dữ liệu hóa đơn được xử lý trực tiếp trên máy tính của bạn, tuyệt đối không gửi lên mạng hay lưu trữ ra bên ngoài.</strong>
+      </p>
+
+      <div class="disclaimer-box">
+        Miễn trừ trách nhiệm: Công cụ này hỗ trợ rà soát nhanh các lỗi kỹ thuật phổ biến trên tệp hóa đơn điện tử XML nhằm tiết kiệm thời gian cho doanh nghiệp. Chủ doanh nghiệp và kế toán chịu trách nhiệm đối chiếu, kiểm tra cuối cùng theo quy định pháp luật hiện hành trước khi kê khai và nộp cơ quan thuế.
+      </div>
+
+      <div class="author-signature">
+        Tác giả &amp; Bản quyền: DRHAODUONG
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 2 HÓA ĐƠN XML MẪU CHUẨN CẤU TRÚC TỔNG CỤC THUẾ VIỆT NAM
+      const SAMPLE_INVOICES = [
+        {
+          fileName: "HD_Mau_01_HopLe_AnToan.xml",
+          xmlContent: `<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="ID_HD_MAU_01">
+    <TTChung>
+      <PBan>2.0.1</PBan>
+      <THDon>Hóa đơn giá trị gia tăng</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TMT</KHHDon>
+      <SHDon>00001258</SHDon>
+      <NLap>2026-12-02</NLap>
+      <DVTTe>VND</DVTTe>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>CÔNG TY CỔ PHẦN VẬT TƯ Y TẾ MINH TÂM</Ten>
+        <MST>0108923456</MST>
+        <DChi>Số 88 Phố Huế, Quận Hai Bà Trưng, Thành phố Hà Nội</DChi>
+      </NBan>
+      <NMua>
+        <Ten>PHÒNG KHÁM ĐA KHOA BÌNH AN</Ten>
+        <MST>0315678910</MST>
+      </NMua>
+      <TToan>
+        <TgTCThue>12500000</TgTCThue>
+        <TgTThue>1000000</TgTThue>
+        <TgTTTBSo>13500000</TgTTTBSo>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+</HDon>`
+        },
+        {
+          fileName: "HD_Mau_02_CanhBaoRuiRoThue.xml",
+          xmlContent: `<?xml version="1.0" encoding="UTF-8"?>
+<HDon>
+  <DLHDon Id="ID_HD_MAU_02">
+    <TTChung>
+      <PBan>2.0.1</PBan>
+      <THDon>Hóa đơn giá trị gia tăng</THDon>
+      <KHMSHDon>1</KHMSHDon>
+      <KHHDon>C26TSV</KHHDon>
+      <SHDon>00000489</SHDon>
+      <NLap>2026-12-05</NLap>
+      <DVTTe>VND</DVTTe>
+    </TTChung>
+    <NDHDon>
+      <NBan>
+        <Ten>CÔNG TY TNHH GIẢI PHÁP CÔNG NGHỆ SAO VIỆT</Ten>
+        <MST></MST>
+        <DChi>Tầng 9 Tòa nhà Hòa Bình, Quận Cầu Giấy, Thành phố Hà Nội</DChi>
+      </NBan>
+      <NMua>
+        <Ten>PHÒNG KHÁM ĐA KHOA BÌNH AN</Ten>
+        <MST>0315678910</MST>
+      </NMua>
+      <TToan>
+        <TgTCThue>25000000</TgTCThue>
+        <TgTThue>2500000</TgTThue>
+        <TgTTTBSo>27550000</TgTTTBSo>
+      </TToan>
+    </NDHDon>
+  </DLHDon>
+</HDon>`
+        }
+      ];
+
+      // Trạng thái lưu danh sách hóa đơn đang hiển thị
+      let rawInvoices = [];
+      let evaluatedInvoices = [];
+      let activeFilter = "all";
+      let toastTimer = null;
+
+      // DOM Elements
+      const dropZone = document.getElementById("dropZone");
+      const xmlFileInput = document.getElementById("xmlFileInput");
+      const btnRunDemo = document.getElementById("btnRunDemo");
+      const btnClearAll = document.getElementById("btnClearAll");
+      const resultsSection = document.getElementById("resultsSection");
+      const statTotalCount = document.getElementById("statTotalCount");
+      const statTotalAmount = document.getElementById("statTotalAmount");
+      const statWarnCard = document.getElementById("statWarnCard");
+      const statWarnCount = document.getElementById("statWarnCount");
+      const statWarnSub = document.getElementById("statWarnSub");
+      const filterAll = document.getElementById("filterAll");
+      const filterWarn = document.getElementById("filterWarn");
+      const filterSafe = document.getElementById("filterSafe");
+      const btnExportCsv = document.getElementById("btnExportCsv");
+      const invoiceTableBody = document.getElementById("invoiceTableBody");
+      const emptyFilterNotice = document.getElementById("emptyFilterNotice");
+      const toastMsg = document.getElementById("toastMsg");
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastMsg.classList.add("show");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastMsg.classList.remove("show");
+        }, 3200);
+      }
+
+      // Tìm thẻ XML không phụ thuộc namespace hay chữ hoa/thường
+      function findElementByLocalName(root, tagName) {
+        if (!root) return null;
+        const target = tagName.toLowerCase();
+        const all = root.getElementsByTagName("*");
+        for (let i = 0; i < all.length; i++) {
+          const el = all[i];
+          const local = (el.localName || el.nodeName.replace(/^.*:/, "")).toLowerCase();
+          if (local === target) {
+            return el;
+          }
+        }
+        return null;
+      }
+
+      // Tìm thẻ con trực tiếp bên trong 1 thẻ cha (ví dụ NBan/Ten, NBan/MST)
+      function getChildText(parentNode, childTagName) {
+        if (!parentNode) return "";
+        const target = childTagName.toLowerCase();
+        // Ưu tiên con trực tiếp trước
+        const children = parentNode.children || parentNode.childNodes;
+        for (let i = 0; i < children.length; i++) {
+          const node = children[i];
+          if (node.nodeType === 1) {
+            const local = (node.localName || node.nodeName.replace(/^.*:/, "")).toLowerCase();
+            if (local === target) {
+              return (node.textContent || "").trim();
+            }
+          }
+        }
+        // Dự phòng thẻ lồng bên trong NBan
+        const fallback = findElementByLocalName(parentNode, childTagName);
+        return fallback ? (fallback.textContent || "").trim() : "";
+      }
+
+      function getTagText(xmlDoc, tagName) {
+        const el = findElementByLocalName(xmlDoc, tagName);
+        return el ? (el.textContent || "").trim() : "";
+      }
+
+      function parseAmount(rawStr) {
+        if (!rawStr) return 0;
+        let cleaned = String(rawStr).trim().replace(/\s+/g, "");
+        // Xử lý định dạng số XML chuẩn (12500000.00) hoặc có dấu phẩy
+        if (cleaned.includes(",") && cleaned.includes(".")) {
+          if (cleaned.lastIndexOf(",") > cleaned.lastIndexOf(".")) {
+            cleaned = cleaned.replace(/\./g, "").replace(",", ".");
+          } else {
+            cleaned = cleaned.replace(/,/g, "");
+          }
+        } else if (cleaned.includes(",")) {
+          const parts = cleaned.split(",");
+          if (parts.length === 2 && parts[1].length <= 2) {
+            cleaned = parts[0] + "." + parts[1];
+          } else {
+            cleaned = cleaned.replace(/,/g, "");
+          }
+        }
+        const num = Number(cleaned);
+        return Number.isFinite(num) ? num : 0;
+      }
+
+      function formatVND(amount) {
+        return Math.round(amount).toLocaleString("vi-VN") + " đ";
+      }
+
+      function formatDateVN(rawDate) {
+        if (!rawDate) return "—";
+        const trimmed = rawDate.trim();
+        // Dạng YYYY-MM-DD hoặc YYYY-MM-DDTHH:mm:ss
+        const match = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})/);
+        if (match) {
+          return match[3] + "/" + match[2] + "/" + match[1];
+        }
+        return trimmed;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // Đọc 1 nội dung XML thành đối tượng dữ liệu hóa đơn chuẩn
+      function parseInvoiceXml(fileName, xmlText) {
+        const parser = new DOMParser();
+        const cleanedXml = String(xmlText || "").replace(/^\uFEFF/, "").trim();
+        const xmlDoc = parser.parseFromString(cleanedXml, "text/xml");
+        const parserError = xmlDoc.getElementsByTagName("parsererror");
+
+        if (!cleanedXml || parserError.length > 0) {
+          return {
+            fileName: fileName,
+            parseError: true,
+            shDon: "",
+            khHDon: "",
+            nLap: "",
+            sellerName: "Không đọc được cấu trúc XML",
+            sellerMst: "",
+            tgTCThue: 0,
+            tgTThue: 0,
+            tgTTTBSo: 0
+          };
+        }
+
+        const shDon = getTagText(xmlDoc, "SHDon");
+        const khHDon = getTagText(xmlDoc, "KHHDon");
+        const nLap = getTagText(xmlDoc, "NLap");
+
+        const nBanNode = findElementByLocalName(xmlDoc, "NBan");
+        const sellerName = getChildText(nBanNode, "Ten");
+        const sellerMst = getChildText(nBanNode, "MST");
+
+        const tToanNode = findElementByLocalName(xmlDoc, "TToan") || xmlDoc;
+        const tgTCThue = parseAmount(getChildText(tToanNode, "TgTCThue") || getTagText(xmlDoc, "TgTCThue"));
+        const tgTThue = parseAmount(getChildText(tToanNode, "TgTThue") || getTagText(xmlDoc, "TgTThue"));
+        const tgTTTBSo = parseAmount(getChildText(tToanNode, "TgTTTBSo") || getTagText(xmlDoc, "TgTTTBSo"));
+
+        return {
+          fileName: fileName,
+          parseError: false,
+          shDon: shDon,
+          khHDon: khHDon,
+          nLap: nLap,
+          sellerName: sellerName || "(Chưa rõ tên người bán)",
+          sellerMst: sellerMst,
+          tgTCThue: tgTCThue,
+          tgTThue: tgTThue,
+          tgTTTBSo: tgTTTBSo
+        };
+      }
+
+      // Khóa nhận diện trùng hóa đơn: MST + Ký hiệu + Số hóa đơn
+      function buildDuplicateKey(inv) {
+        if (inv.parseError) return "";
+        const mstNorm = (inv.sellerMst || "").replace(/\s+/g, "").toUpperCase();
+        const khNorm = (inv.khHDon || "").replace(/\s+/g, "").toUpperCase();
+        const shRaw = (inv.shDon || "").replace(/\s+/g, "");
+        const shNorm = shRaw.replace(/^0+/, "") || shRaw;
+        if (!mstNorm && !khNorm && !shNorm) return "";
+        return mstNorm + "|" + khNorm + "|" + shNorm;
+      }
+
+      // Đánh giá 4 lỗi rủi ro thuế trên toàn bộ danh sách
+      function evaluateAllInvoices(list) {
+        const keyFrequency = {};
+        list.forEach(function (inv) {
+          const key = buildDuplicateKey(inv);
+          if (key) {
+            keyFrequency[key] = (keyFrequency[key] || 0) + 1;
+          }
+        });
+
+        return list.map(function (inv) {
+          const errors = [];
+
+          if (inv.parseError) {
+            errors.push("TỆP XML BỊ LỖI ĐỊNH DẠNG HOẶC KHÔNG PHẢI HÓA ĐƠN ĐIỆN TỬ");
+            return Object.assign({}, inv, {
+              errors: errors,
+              hasWarning: true
+            });
+          }
+
+          // Lỗi 1: THIẾU MÃ SỐ THUẾ NGƯỜI BÁN
+          if (!inv.sellerMst || inv.sellerMst.trim() === "") {
+            errors.push("THIẾU MÃ SỐ THUẾ NGƯỜI BÁN");
+          }
+
+          // Lỗi 2: BỊ TRÙNG HÓA ĐƠN (trùng Mã số thuế + Ký hiệu + Số hóa đơn)
+          const dupKey = buildDuplicateKey(inv);
+          if (dupKey && keyFrequency[dupKey] > 1) {
+            errors.push("BỊ TRÙNG HÓA ĐƠN (Trùng MST + Ký hiệu + Số hóa đơn)");
+          }
+
+          // Lỗi 3: CỘNG TIỀN HÀNG + THUẾ VAT BỊ LỆCH (> 1.000đ)
+          const expectedTotal = inv.tgTCThue + inv.tgTThue;
+          const diff = Math.abs(expectedTotal - inv.tgTTTBSo);
+          if (diff > 1000) {
+            errors.push(
+              "CỘNG TIỀN HÀNG + THUẾ VAT BỊ LỆCH (> 1.000đ) — Lệch " + formatVND(diff)
+            );
+          }
+
+          // Lỗi 4: TỪ 20 TRIỆU TRỞ LÊN (NHỚ CHUYỂN KHOẢN NGÂN HÀNG)
+          const checkTotal = inv.tgTTTBSo > 0 ? inv.tgTTTBSo : expectedTotal;
+          if (checkTotal >= 20000000) {
+            errors.push("TỪ 20 TRIỆU TRỞ LÊN (NHỚ CHUYỂN KHOẢN NGÂN HÀNG)");
+          }
+
+          return Object.assign({}, inv, {
+            errors: errors,
+            hasWarning: errors.length > 0
+          });
+        });
+      }
+
+      // Cập nhật giao diện thống kê + bảng kết quả
+      function renderResults() {
+        evaluatedInvoices = evaluateAllInvoices(rawInvoices);
+
+        if (evaluatedInvoices.length === 0) {
+          resultsSection.classList.remove("active");
+          btnClearAll.style.display = "none";
+          return;
+        }
+
+        resultsSection.classList.add("active");
+        btnClearAll.style.display = "inline-flex";
+
+        const totalCount = evaluatedInvoices.length;
+        const totalAmount = evaluatedInvoices.reduce(function (sum, item) {
+          return sum + (item.tgTTTBSo || 0);
+        }, 0);
+        const warnCount = evaluatedInvoices.filter(function (item) {
+          return item.hasWarning;
+        }).length;
+        const safeCount = totalCount - warnCount;
+
+        // Cập nhật 3 thẻ thống kê lớn
+        statTotalCount.textContent = totalCount.toLocaleString("vi-VN") + " tờ";
+        statTotalAmount.textContent = formatVND(totalAmount);
+        statWarnCount.textContent = warnCount.toLocaleString("vi-VN") + " tờ";
+
+        if (warnCount > 0) {
+          statWarnCard.className = "stat-card warn-accent";
+          statWarnSub.textContent = "Phát hiện cảnh báo — Cần đối chiếu kỹ trước khi kê khai";
+        } else {
+          statWarnCard.className = "stat-card safe-accent";
+          statWarnSub.textContent = "Tuyệt vời! Chưa phát hiện 4 lỗi rủi ro trên các tờ này";
+        }
+
+        // Cập nhật bộ đếm nút lọc
+        filterAll.textContent = "Tất cả (" + totalCount + ")";
+        filterWarn.textContent = "Có cảnh báo (" + warnCount + ")";
+        filterSafe.textContent = "An toàn (" + safeCount + ")";
+
+        // Áp dụng bộ lọc hiện hành
+        const filtered = evaluatedInvoices.filter(function (item) {
+          if (activeFilter === "warn") return item.hasWarning;
+          if (activeFilter === "safe") return !item.hasWarning;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          invoiceTableBody.innerHTML = "";
+          emptyFilterNotice.style.display = "block";
+          return;
+        }
+
+        emptyFilterNotice.style.display = "none";
+
+        const rowsHtml = filtered.map(function (inv, index) {
+          const rowClass = inv.hasWarning ? "row-warn" : "row-safe";
+          const shDisplay = inv.shDon ? escapeHtml(inv.shDon) : "—";
+          const khDisplay = inv.khHDon ? "Ký hiệu: " + escapeHtml(inv.khHDon) : "Ký hiệu: —";
+          const dateDisplay = escapeHtml(formatDateVN(inv.nLap));
+          const sellerNameHtml = escapeHtml(inv.sellerName);
+          const mstHtml = inv.sellerMst
+            ? '<div class="seller-mst">MST: ' + escapeHtml(inv.sellerMst) + "</div>"
+            : '<div class="seller-mst missing">⚠ MST: (Đang bị trống)</div>';
+
+          let statusHtml = "";
+          if (!inv.hasWarning) {
+            statusHtml =
+              '<div class="badge-list"><span class="badge-safe">✓ An toàn — Đạt cả 4 kiểm tra</span></div>';
+          } else {
+            statusHtml =
+              '<div class="badge-list">' +
+              inv.errors
+                .map(function (err) {
+                  return '<span class="badge-warn">⚠ ' + escapeHtml(err) + "</span>";
+                })
+                .join("") +
+              "</div>";
+          }
+
+          return (
+            '<tr class="' + rowClass + '">' +
+              '<td class="text-center"><strong>' + (index + 1) + "</strong></td>" +
+              "<td>" +
+                '<div class="inv-code">Số: ' + shDisplay + "</div>" +
+                '<div class="inv-symbol">' + khDisplay + "</div>" +
+              "</td>" +
+              "<td><strong>" + dateDisplay + "</strong></td>" +
+              "<td>" +
+                '<div class="seller-name">' + sellerNameHtml + "</div>" +
+                mstHtml +
+                '<span class="file-tag">' + escapeHtml(inv.fileName) + "</span>" +
+              "</td>" +
+              '<td class="text-right money-val">' + formatVND(inv.tgTCThue) + "</td>" +
+              '<td class="text-right money-val">' + formatVND(inv.tgTThue) + "</td>" +
+              '<td class="text-right money-total">' + formatVND(inv.tgTTTBSo) + "</td>" +
+              "<td>" + statusHtml + "</td>" +
+            "</tr>"
+          );
+        });
+
+        invoiceTableBody.innerHTML = rowsHtml.join("");
+      }
+
+      // Nạp danh sách File người dùng chọn hoặc kéo thả
+      function handleUploadedFiles(fileList) {
+        if (!fileList || fileList.length === 0) return;
+
+        const filesArray = Array.from(fileList);
+        const xmlFiles = filesArray.filter(function (f) {
+          return f.name.toLowerCase().endsWith(".xml") || f.type.includes("xml");
+        });
+
+        if (xmlFiles.length === 0) {
+          showToast("Vui lòng chọn tệp hóa đơn điện tử có đuôi .xml!");
+          return;
+        }
+
+        const readPromises = xmlFiles.map(function (file) {
+          return new Promise(function (resolve) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              resolve(parseInvoiceXml(file.name, e.target.result));
+            };
+            reader.onerror = function () {
+              resolve(parseInvoiceXml(file.name, ""));
+            };
+            reader.readAsText(file, "UTF-8");
+          });
+        });
+
+        Promise.all(readPromises).then(function (parsedItems) {
+          rawInvoices = rawInvoices.concat(parsedItems);
+          activeFilter = "all";
+          updateFilterButtons();
+          renderResults();
+          resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          showToast("Đã soi xong " + parsedItems.length + " tệp hóa đơn XML!");
+        });
+      }
+
+      // Chạy thử với 2 hóa đơn mẫu
+      function runSampleInvoices() {
+        rawInvoices = SAMPLE_INVOICES.map(function (sample) {
+          return parseInvoiceXml(sample.fileName, sample.xmlContent);
+        });
+        activeFilter = "all";
+        updateFilterButtons();
+        renderResults();
+        resultsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("Đã nạp 2 hóa đơn mẫu (1 tờ an toàn, 1 tờ có cảnh báo thuế)!");
+      }
+
+      // Xuất bảng Excel (.CSV) chuẩn UTF-8-BOM không lỗi font tiếng Việt
+      function exportToExcelCsv() {
+        if (!evaluatedInvoices || evaluatedInvoices.length === 0) {
+          showToast("Chưa có dữ liệu hóa đơn để xuất Excel!");
+          return;
+        }
+
+        function escapeCsvCell(value, preserveLeadingZero) {
+          const str = String(value == null ? "" : value);
+          if (preserveLeadingZero && str !== "" && /^0\d+/.test(str)) {
+            return '="\t' + str.replace(/"/g, '""') + '"';
+          }
+          return '"' + str.replace(/"/g, '""') + '"';
+        }
+
+        const headers = [
+          "STT",
+          "Tên file XML",
+          "Ký hiệu hóa đơn (KHHDon)",
+          "Số hóa đơn (SHDon)",
+          "Ngày lập (NLap)",
+          "Tên người bán (NBan/Ten)",
+          "Mã số thuế người bán (NBan/MST)",
+          "Tiền trước thuế (TgTCThue)",
+          "Tiền thuế VAT (TgTThue)",
+          "Tổng tiền thanh toán (TgTTTBSo)",
+          "Trạng thái",
+          "Chi tiết cảnh báo lỗi"
+        ];
+
+        const csvLines = [
+          headers.map(function (h) { return escapeCsvCell(h, false); }).join(",")
+        ];
+
+        evaluatedInvoices.forEach(function (inv, idx) {
+          const statusLabel = inv.hasWarning ? "CÓ CẢNH BÁO" : "AN TOÀN";
+          const detailLabel = inv.hasWarning
+            ? inv.errors.join(" | ")
+            : "Đạt kiểm tra 4 tiêu chí";
+
+          // Giữ nguyên số 0 ở đầu cho Số HĐ và MST khi mở bằng Excel
+          const preserveText = function (txt) {
+            const clean = String(txt || "");
+            if (!clean) return '""';
+            return '="' + clean.replace(/"/g, '""') + '"';
+          };
+
+          const row = [
+            escapeCsvCell(idx + 1, false),
+            escapeCsvCell(inv.fileName, false),
+            escapeCsvCell(inv.khHDon, false),
+            preserveText(inv.shDon),
+            escapeCsvCell(formatDateVN(inv.nLap), false),
+            escapeCsvCell(inv.sellerName, false),
+            preserveText(inv.sellerMst),
+            escapeCsvCell(Math.round(inv.tgTCThue), false),
+            escapeCsvCell(Math.round(inv.tgTThue), false),
+            escapeCsvCell(Math.round(inv.tgTTTBSo), false),
+            escapeCsvCell(statusLabel, false),
+            escapeCsvCell(detailLabel, false)
+          ];
+
+          csvLines.push(row.join(","));
+        });
+
+        // UTF-8 BOM (\uFEFF) giúp Microsoft Excel nhận diện đúng tiếng Việt có dấu
+        const BOM = "\uFEFF";
+        const csvContent = BOM + csvLines.join("\r\n");
+        const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+
+        const now = new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        const timestamp =
+          now.getFullYear() +
+          pad(now.getMonth() + 1) +
+          pad(now.getDate()) +
+          "_" +
+          pad(now.getHours()) +
+          pad(now.getMinutes());
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Ket_Qua_Soi_Hoa_Don_DRHAODUONG_" + timestamp + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        showToast("Đã tải xuống bảng Excel (.CSV) chuẩn tiếng Việt!");
+      }
+
+      function updateFilterButtons() {
+        [filterAll, filterWarn, filterSafe].forEach(function (btn) {
+          if (btn.getAttribute("data-filter") === activeFilter) {
+            btn.classList.add("active");
+          } else {
+            btn.classList.remove("active");
+          }
+        });
+      }
+
+      // Sự kiện Kéo & Thả (Drag & Drop)
+      dropZone.addEventListener("click", function () {
+        xmlFileInput.click();
+      });
+
+      dropZone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          xmlFileInput.click();
+        }
+      });
+
+      xmlFileInput.addEventListener("change", function (e) {
+        handleUploadedFiles(e.target.files);
+        xmlFileInput.value = "";
+      });
+
+      ["dragenter", "dragover"].forEach(function (evtName) {
+        dropZone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.add("drag-over");
+        });
+      });
+
+      ["dragleave", "drop"].forEach(function (evtName) {
+        dropZone.addEventListener(evtName, function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          dropZone.classList.remove("drag-over");
+        });
+      });
+
+      dropZone.addEventListener("drop", function (e) {
+        const dt = e.dataTransfer;
+        if (dt && dt.files) {
+          handleUploadedFiles(dt.files);
+        }
+      });
+
+      // Nút chạy thử mẫu & xóa danh sách
+      btnRunDemo.addEventListener("click", runSampleInvoices);
+
+      btnClearAll.addEventListener("click", function () {
+        rawInvoices = [];
+        evaluatedInvoices = [];
+        activeFilter = "all";
+        updateFilterButtons();
+        renderResults();
+        showToast("Đã làm mới danh sách hóa đơn.");
+      });
+
+      // Bộ lọc
+      [filterAll, filterWarn, filterSafe].forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.getAttribute("data-filter");
+          updateFilterButtons();
+          renderResults();
+        });
+      });
+
+      // Xuất CSV
+      btnExportCsv.addEventListener("click", exportToExcelCsv);
+    })();
+  </script>
+</body>
+</html>
